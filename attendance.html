@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Mess Attendance</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body{
+    font-family:'Roboto',sans-serif;
+    margin:0;
+    background-image:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    color:#1e293b;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.45);
+    min-height:100vh;
+    padding:30px 15px;
+}
+
+header{
+    background-color:rgba(37,99,235,0.9);
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:26px;
+    font-weight:700;
+    border-radius:12px;
+    margin-bottom:30px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,0.95);
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+    color:#2563eb;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.time-display{
+    text-align:center;
+    font-size:16px;
+    margin-bottom:20px;
+    font-weight:600;
+    color:#1e40af;
+}
+
+.attendance-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 12px;
+}
+
+.attendance-table th,.attendance-table td{
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.attendance-table th{
+    background-color:#e0f2fe;
+    font-weight:700;
+}
+
+.attendance-table td{
+    background-color:#f0f9ff;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.attendance-table td:hover:not(.marked):not(.disabled){
+    transform:translateY(-3px);
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.marked{
+    background-color:#34d399 !important;
+    color:white;
+    font-weight:bold;
+    cursor:default;
+}
+
+.current-meal{
+    border:2px solid #2563eb;
+    font-weight:bold;
+}
+
+.disabled{
+    background-color:#fca5a5 !important;
+    cursor:not-allowed;
+    color:white;
+}
+
+.message{
+    text-align:center;
+    margin-top:15px;
+    font-weight:600;
+    color:#2563eb;
+}
+
+.dashboard{
+    margin-top:25px;
+    text-align:center;
+}
+
+.dashboard a{
+    padding:12px 25px;
+    border-radius:8px;
+    text-decoration:none;
+    background-color:#22c55e;
+    color:white;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.dashboard a:hover{
+    background-color:#15803d;
+}
+
+@media(max-width:500px){
+    th,td{padding:10px;font-size:14px;}
+    header{font-size:22px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header>🍽️ Smart Mess Attendance</header>
+
+<div class="container">
+
+<h2>Mark Your Attendance</h2>
+
+<div class="time-display" id="timeDisplay"></div>
+
+<table class="attendance-table">
+
+<thead>
+<tr>
+<th>Meal</th>
+<th>Mark Attendance</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Breakfast (7:30 AM - 9:00 AM)</td>
+<td class="meal" data-meal="Breakfast">Mark</td>
+</tr>
+
+<tr>
+<td>Lunch (12:30 AM - 2:00 PM)</td>
+<td class="meal" data-meal="Lunch">Mark</td>
+</tr>
+
+<tr>
+<td>Dinner (7:00 PM - 8:30 PM)</td>
+<td class="meal" data-meal="Dinner">Mark</td>
+</tr>
+
+</tbody>
+</table>
+
+<div class="message" id="message"></div>
+
+<div class="dashboard">
+<a href="index.html">Go to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+
+function updateTime(){
+    const now=new Date();
+    const display=document.getElementById("timeDisplay");
+
+    const options={
+        weekday:'long',
+        year:'numeric',
+        month:'short',
+        day:'numeric',
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit'
+    };
+
+    display.innerText=now.toLocaleDateString('en-US',options);
+}
+
+setInterval(updateTime,1000);
+updateTime();
+
+const mealTimes={
+Breakfast:{start:"07:30",end:"09:00"},
+Lunch:{start:"12:30",end:"14:00"},
+Dinner:{start:"19:00",end:"20:30"}
+};
+
+function updateMeals(){
+
+const now=new Date();
+const currentMinutes=now.getHours()*60+now.getMinutes();
+
+document.querySelectorAll('.meal').forEach(cell=>{
+
+const meal=cell.getAttribute('data-meal');
+
+const start=mealTimes[meal].start.split(":");
+const end=mealTimes[meal].end.split(":");
+
+const startMinutes=parseInt(start[0])*60+parseInt(start[1]);
+const endMinutes=parseInt(end[0])*60+parseInt(end[1]);
+
+if(currentMinutes>=startMinutes && currentMinutes<=endMinutes){
+
+cell.classList.remove('disabled');
+cell.classList.add('current-meal');
+
+}else{
+
+cell.classList.remove('current-meal');
+
+if(!cell.classList.contains('marked')){
+cell.classList.add('disabled');
+}
+
+}
+
+});
+
+}
+
+setInterval(updateMeals,60000);
+updateMeals();
+
+const markedMeals={};
+
+document.querySelectorAll('.meal').forEach(cell=>{
+
+cell.addEventListener('click',function(){
+
+const meal=cell.getAttribute('data-meal');
+const today=new Date().toDateString();
+
+if(cell.classList.contains('disabled')){
+showMessage(`You can only mark ${meal} during its time!`);
+return;
+}
+
+if(!markedMeals[today]){
+markedMeals[today]={};
+}
+
+if(markedMeals[today][meal]){
+showMessage(`You have already marked ${meal}!`);
+}else{
+markedMeals[today][meal]=true;
+cell.classList.add('marked');
+showMessage(`${meal} attendance marked successfully ✅`);
+}
+
+});
+
+});
+
+function showMessage(msg){
+
+const messageDiv=document.getElementById("message");
+
+messageDiv.innerText=msg;
+
+setTimeout(()=>messageDiv.innerText="",4000);
+
+}
+
+</script>
+
+</body>
+</html>

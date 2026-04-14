@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Vegetarian Weekly Menu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        * { box-sizing: border-box; margin:0; padding:0; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b;
+        }
+
+        header {
+            background-color: rgba(37, 99, 235, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 26px;
+            font-weight: 700;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5f5;
+            font-size: 15px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #e0f2fe;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 10px;
+        }
+
+        td {
+            background-color: #f0f9ff;
+            border-radius: 10px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        td:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .time {
+            display: block;
+            font-size: 12px;
+            color: #1e40af;
+            margin-top: 6px;
+        }
+
+        .highlight-day td {
+            background-color: #fde68a !important;
+            font-weight: 700;
+        }
+
+        a {
+            display: block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        @media(max-width: 768px){
+            td, th { font-size: 14px; padding: 10px; }
+            header { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>Weekly Menu</header>
+
+<div class="container">
+    <h2>Filter by Meal</h2>
+
+    <!-- Meal Filter -->
+    <select id="mealFilter" onchange="filterMeal()">
+        <option value="All">All Meals</option>
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+    </select>
+
+    <!-- Menu Table -->
+    <table id="menuTable">
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Breakfast</th>
+                <th>Lunch</th>
+                <th>Dinner</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Monday</td>
+                <td>Idli & Sambar<span class="time">7:30 AM - 9:00 AM</span></td>
+                <td>Rice, Dal, Vegetable Curry<span class="time">12:30 PM - 2:00 PM</span></td>
+                <td>Chapati & Paneer Butter Masala<span class="time">7:00 PM - 8:30 PM</span></td>
+            </tr>
+            <tr>
+                <td>Tuesday</td>
+                <td>Poori & Potato Curry<span class="time">7:30 AM - 9:00 AM</span></td>
+                <td>Fried Rice & Veg Curry<span class="time">12:30 PM - 2:00 PM</span></td>
+                <td>Chapati & Mixed Vegetable<span class="time">7:00 PM - 8:30 PM</span></td>
+            </tr>
+            <tr>
+                <td>Wednesday</td>
+                <td>Dosa & Coconut Chutney<span class="time">7:30 AM - 9:00 AM</span></td>
+                <td>Khichdi & Raita<span class="time">12:30 PM - 2:00 PM</span></td>
+                <td>Rice, Dal, Veg Curry<span class="time">7:00 PM - 8:30 PM</span></td>
+            </tr>
+            <tr>
+                <td>Thursday</td>
+                <td>Poha & Tea<span class="time">7:30 AM - 9:00 AM</span></td>
+                <td>Chapati, Dal & Paneer Curry<span class="time">12:30 PM - 2:00 PM</span></td>
+                <td>Fried Rice & Mixed Veg<span class="time">7:00 PM - 8:30 PM</span></td>
+            </tr>
+            <tr>
+                <td>Friday</td>
+                <td>Upma & Chutney<span class="time">7:30 AM - 9:00 AM</span></td>
+                <td>Rice, Dal, Vegetable Curry<span class="time">12:30 PM - 2:00 PM</span></td>
+                <td>Chapati & Paneer Curry<span class="time">7:00 PM - 8:30 PM</span></td>
+            </tr>
+            <tr>
+                <td>Saturday</td>
+                <td>Paratha & Curd<span class="time">7:30 AM - 9:00 AM</span></td>
+                <td>Vegetable Pulao & Raita<span class="time">12:30 PM - 2:00 PM</span></td>
+                <td>Chapati & Paneer Butter Masala<span class="time">7:00 PM - 8:30 PM</span></td>
+            </tr>
+            <tr>
+                <td>Sunday</td>
+                <td>Idli & Sambar<span class="time">7:30 AM - 9:00 AM</span></td>
+                <td>Rice, Dal, Veg Curry<span class="time">12:30 PM - 2:00 PM</span></td>
+                <td>Chapati & Mixed Veg<span class="time">7:00 PM - 8:30 PM</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="index.html">← Back to Dashboard</a>
+</div>
+
+<script>
+    const table = document.getElementById("menuTable").getElementsByTagName("tbody")[0];
+
+    // Automatically highlight today
+    const todayIndex = new Date().getDay(); // Sunday = 0
+    const rowIndex = todayIndex === 0 ? 6 : todayIndex - 1; // Sunday is last row
+    table.rows[rowIndex].classList.add("highlight-day");
+
+    // Filter meal column
+    function filterMeal() {
+        const filter = document.getElementById("mealFilter").value;
+
+        for (let i = 0; i < table.rows.length; i++) {
+            const row = table.rows[i];
+            row.style.display = "";
+
+            for (let j = 1; j <= 3; j++) {
+                if(filter === "All") {
+                    row.cells[j].style.display = "";
+                } else {
+                    const col = filter === "Breakfast" ? 1 : filter === "Lunch" ? 2 : 3;
+                    row.cells[j].style.display = (j === col) ? "" : "none";
+                }
+            }
+        }
+
+        // Adjust table headers
+        const headers = table.parentElement.querySelectorAll("th");
+        for (let i = 1; i <= 3; i++) {
+            if(filter === "All") headers[i].style.display = "";
+            else {
+                const col = filter === "Breakfast" ? 1 : filter === "Lunch" ? 2 : 3;
+                headers[i].style.display = (i === col) ? "" : "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

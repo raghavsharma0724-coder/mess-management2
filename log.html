@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mess Management Login</title>
+
+<style>
+
+body{
+font-family:Arial;
+background-image:url("https://images.unsplash.com/photo-1498837167922-ddd27525d352");
+background-size:cover;
+background-position:center;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:350px;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 6px 20px rgba(0,0,0,0.3);
+}
+
+h2{
+text-align:center;
+color:#2563eb;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #cbd5f5;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+background:#2563eb;
+color:white;
+font-size:15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e40af;
+}
+
+.link{
+text-align:center;
+margin-top:10px;
+color:#2563eb;
+cursor:pointer;
+}
+
+.msg{
+text-align:center;
+margin-top:8px;
+font-size:14px;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN FORM -->
+
+<div id="loginBox">
+
+<h2>Student Login</h2>
+
+<input type="text" id="loginUser" placeholder="Username">
+
+<input type="password" id="loginPass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p class="msg" id="loginMsg"></p>
+
+<p class="link" onclick="showRegister()">Create Account</p>
+
+</div>
+
+
+<!-- REGISTER FORM -->
+
+<div id="registerBox" class="hidden">
+
+<h2>Student Registration</h2>
+
+<input type="text" id="regName" placeholder="Full Name">
+
+<input type="text" id="regUser" placeholder="Username">
+
+<input type="password" id="regPass" placeholder="Password">
+
+<button onclick="register()">Register</button>
+
+<p class="msg" id="regMsg"></p>
+
+<p class="link" onclick="showLogin()">Back to Login</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* Switch Forms */
+
+function showRegister(){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("registerBox").classList.remove("hidden");
+}
+
+function showLogin(){
+document.getElementById("registerBox").classList.add("hidden");
+document.getElementById("loginBox").classList.remove("hidden");
+}
+
+
+/* Register User */
+
+function register(){
+
+let name=document.getElementById("regName").value.trim();
+let user=document.getElementById("regUser").value.trim();
+let pass=document.getElementById("regPass").value.trim();
+
+if(!name || !user || !pass){
+
+document.getElementById("regMsg").style.color="red";
+document.getElementById("regMsg").innerText="Fill all fields";
+return;
+
+}
+
+let users=JSON.parse(localStorage.getItem("users")) || [];
+
+let exist=users.find(u=>u.username===user);
+
+if(exist){
+
+document.getElementById("regMsg").style.color="red";
+document.getElementById("regMsg").innerText="Username already exists";
+return;
+
+}
+
+users.push({
+name:name,
+username:user,
+password:pass
+});
+
+localStorage.setItem("users",JSON.stringify(users));
+
+document.getElementById("regMsg").style.color="green";
+document.getElementById("regMsg").innerText="Registration successful!";
+
+document.getElementById("regName").value="";
+document.getElementById("regUser").value="";
+document.getElementById("regPass").value="";
+
+}
+
+
+/* Login */
+
+function login(){
+
+let user=document.getElementById("loginUser").value.trim();
+let pass=document.getElementById("loginPass").value.trim();
+
+let users=JSON.parse(localStorage.getItem("users")) || [];
+
+let valid=users.find(u=>u.username===user && u.password===pass);
+
+if(valid){
+
+document.getElementById("loginMsg").style.color="green";
+document.getElementById("loginMsg").innerText="Login successful";
+
+localStorage.setItem("loggedInUser",user);
+
+/* redirect to dashboard */
+
+setTimeout(()=>{
+window.location="index.html";
+},1000);
+
+}
+else{
+
+document.getElementById("loginMsg").style.color="red";
+document.getElementById("loginMsg").innerText="Invalid username or password";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

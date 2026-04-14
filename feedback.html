@@ -1,0 +1,206 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Submit Feedback</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+/* Background Image */
+body{
+height:100vh;
+background-image:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Dark overlay */
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Feedback Card */
+.container{
+width:420px;
+padding:30px;
+border-radius:12px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+color:white;
+transition:0.4s;
+}
+
+/* Card Hover */
+.container:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Title */
+h2{
+margin-bottom:20px;
+font-size:28px;
+}
+
+/* Textarea */
+textarea{
+width:100%;
+height:100px;
+padding:10px;
+border-radius:6px;
+border:none;
+outline:none;
+margin-top:10px;
+resize:none;
+font-size:14px;
+transition:0.3s;
+}
+
+/* Textarea Hover */
+textarea:hover{
+box-shadow:0 0 10px white;
+}
+
+/* Button */
+button{
+margin-top:15px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:6px;
+background:linear-gradient(45deg,#2563eb,#1e40af);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:linear-gradient(45deg,#3b82f6,#1e3a8a);
+}
+
+/* Popover */
+.btn-wrapper{
+position:relative;
+width:100%;
+}
+
+.popover{
+visibility:hidden;
+position:absolute;
+top:-35px;
+left:50%;
+transform:translateX(-50%);
+background:black;
+color:white;
+padding:6px 10px;
+border-radius:5px;
+font-size:12px;
+white-space:nowrap;
+}
+
+.btn-wrapper:hover .popover{
+visibility:visible;
+}
+
+/* Message */
+#msg{
+margin-top:15px;
+font-weight:bold;
+}
+
+/* Back link */
+a{
+display:inline-block;
+margin-top:20px;
+text-decoration:none;
+color:#facc15;
+font-weight:bold;
+transition:0.3s;
+}
+
+a:hover{
+color:#fde047;
+transform:translateX(-5px);
+}
+
+/* Mobile */
+@media(max-width:480px){
+.container{
+width:90%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+
+<h2>🍽 Mess Feedback</h2>
+
+<textarea id="fb" placeholder="Write your feedback about food quality, cleanliness, or service..."></textarea>
+
+<div class="btn-wrapper">
+
+<div class="popover">Click to submit your feedback</div>
+
+<button onclick="submitFb()">Submit Feedback</button>
+
+</div>
+
+<p id="msg"></p>
+
+<a href="index.html">← Back to Dashboard</a>
+
+</div>
+
+</div>
+
+<script>
+
+function submitFb(){
+
+let text = document.getElementById("fb").value;
+
+if(text.trim() == ""){
+alert("⚠ Please enter feedback first!");
+return;
+}
+
+alert("✅ Feedback submitted successfully! Thank you.");
+
+document.getElementById("msg").innerText="Feedback submitted successfully!";
+document.getElementById("msg").style.color="#22c55e";
+
+document.getElementById("fb").value="";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0");
+            background-size:cover;
+            background-position:center;
+        }
+
+        /* HEADER */
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 40px;
+            background:rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            color:white;
+        }
+
+        header h2{
+            font-weight:600;
+        }
+
+        nav a{
+            color:white;
+            margin-left:20px;
+            text-decoration:none;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#ffb347;
+        }
+
+        /* MAIN CONTENT */
+        .container{
+            flex:1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+        }
+
+        h1{
+            color:#fff;
+            margin-bottom:25px;
+            font-size:40px;
+        }
+
+        .box{
+            width:350px;
+            padding:30px;
+            border-radius:15px;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            box-shadow:0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .menu-item{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            margin:15px 0;
+            padding:14px;
+            text-decoration:none;
+            color:white;
+            background:linear-gradient(45deg,#ff7a18,#ffb347);
+            border-radius:8px;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .menu-item:hover{
+            transform:translateY(-3px) scale(1.05);
+            background:linear-gradient(45deg,#ffb347,#ff7a18);
+            box-shadow:0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* FOOTER */
+        footer{
+            text-align:center;
+            padding:12px;
+            background:rgba(0,0,0,0.7);
+            color:white;
+            font-size:14px;
+        }
+
+        footer span{
+            color:#ffb347;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:600px){
+            header{
+                flex-direction:column;
+                gap:10px;
+            }
+
+            nav a{
+                margin:0 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>🍽️ Mess Portal</h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">Attendance</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+    <div>
+        <h1>Student Dashboard</h1>
+
+        <div class="box">
+            <a href="menu.html" class="menu-item">
+                <i class="fa-solid fa-utensils"></i> View Menu
+            </a>
+
+            <a href="attendance.html" class="menu-item">
+                <i class="fa-solid fa-user-check"></i> Mark Attendance
+            </a>
+
+            <a href="feedback.html" class="menu-item">
+                <i class="fa-solid fa-comment-dots"></i> Submit Feedback
+            </a>
+
+            <a href="leave.html" class="menu-item">
+                <i class="fa-solid fa-calendar-xmark"></i> Apply Leave
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 <span>Mess Management System</span> | Designed by Student
+</footer>
+
+</body>
+</html>

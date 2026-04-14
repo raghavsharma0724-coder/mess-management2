@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leave / Sick Meal Request</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background-image:url("https://images.unsplash.com/photo-1498837167922-ddd27525d352");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+.overlay{
+background:rgba(0,0,0,0.6);
+min-height:100vh;
+padding:40px;
+}
+
+.container{
+width:520px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+
+h2{
+color:#2563eb;
+margin-bottom:10px;
+}
+
+label{
+font-weight:bold;
+}
+
+input,textarea,select{
+width:100%;
+padding:8px;
+margin:6px 0 12px;
+border-radius:5px;
+border:1px solid #cbd5f5;
+}
+
+button{
+padding:10px;
+width:100%;
+border:none;
+border-radius:6px;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+.leaveBtn{background:#9333ea;}
+.sickBtn{background:#16a34a;}
+
+.msg{
+margin-top:6px;
+font-size:14px;
+}
+
+.counter{
+margin-top:10px;
+font-weight:bold;
+color:#2563eb;
+}
+
+table{
+width:100%;
+margin-top:15px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #e2e8f0;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#2563eb;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f1f5f9;
+}
+
+a{
+display:block;
+margin-top:15px;
+text-decoration:none;
+color:#2563eb;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+
+<h2>📅 Apply for Leave</h2>
+
+<label>Date of Leave</label>
+<input type="date" id="leaveDate">
+
+<label>Reason for Leave</label>
+<textarea id="leaveReason" placeholder="Enter reason for leave"></textarea>
+
+<button class="leaveBtn" onclick="applyLeave()">Apply Leave</button>
+
+<p id="leaveMsg" class="msg"></p>
+
+<div class="counter">
+Total Leaves Taken: <span id="leaveCount">0</span>
+</div>
+
+<hr style="margin:20px 0">
+
+<h2>🤒 Sick Student Meal Request</h2>
+
+<label>Meal Type</label>
+<select id="sickMeal">
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Dinner</option>
+</select>
+
+<label>Room Number</label>
+<input type="text" id="roomNo" placeholder="Enter room number">
+
+<button class="sickBtn" onclick="orderMeal()">Request Meal</button>
+
+<p id="sickMsg" class="msg"></p>
+
+<hr style="margin:20px 0">
+
+<h2>📋 Leave History</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Date</th>
+<th>Reason</th>
+</tr>
+</thead>
+
+<tbody id="leaveTable"></tbody>
+
+</table>
+
+<a href="index.html">← Back to Dashboard</a>
+
+</div>
+
+</div>
+
+<script>
+
+/* ===============================
+   Load stored leave data
+================================ */
+
+let leaves = JSON.parse(localStorage.getItem("leaves")) || [];
+
+/* ===============================
+   Update Leave Counter
+================================ */
+
+function updateCounter(){
+document.getElementById("leaveCount").innerText = leaves.length;
+}
+
+/* ===============================
+   Display Leave History Table
+================================ */
+
+function displayLeaves(){
+
+let table = document.getElementById("leaveTable");
+
+table.innerHTML="";
+
+leaves.forEach((leave,index)=>{
+
+table.innerHTML += `
+<tr>
+<td>${index+1}</td>
+<td>${leave.date}</td>
+<td>${leave.reason}</td>
+</tr>
+`;
+
+});
+
+}
+
+/* ===============================
+   Apply Leave Function
+================================ */
+
+function applyLeave(){
+
+let date=document.getElementById("leaveDate").value;
+let reason=document.getElementById("leaveReason").value.trim();
+
+if(!date || !reason){
+
+document.getElementById("leaveMsg").style.color="red";
+document.getElementById("leaveMsg").innerText="Please enter both date and reason.";
+return;
+
+}
+
+leaves.push({date,reason});
+
+localStorage.setItem("leaves",JSON.stringify(leaves));
+
+document.getElementById("leaveMsg").style.color="green";
+document.getElementById("leaveMsg").innerText="Leave applied successfully!";
+
+document.getElementById("leaveDate").value="";
+document.getElementById("leaveReason").value="";
+
+/* Update UI without refresh */
+
+updateCounter();
+displayLeaves();
+
+}
+
+/* ===============================
+   Sick Meal Request
+================================ */
+
+function orderMeal(){
+
+let meal=document.getElementById("sickMeal").value;
+let room=document.getElementById("roomNo").value.trim();
+
+if(!room){
+
+document.getElementById("sickMsg").style.color="red";
+document.getElementById("sickMsg").innerText="Please enter room number.";
+return;
+
+}
+
+document.getElementById("sickMsg").style.color="green";
+document.getElementById("sickMsg").innerText =
+meal+" will be delivered to room "+room+" successfully!";
+
+document.getElementById("roomNo").value="";
+
+}
+
+/* ===============================
+   Initial Page Load
+================================ */
+
+updateCounter();
+displayLeaves();
+
+</script>
+
+</body>
+</html>
